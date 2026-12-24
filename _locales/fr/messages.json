@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Retour à l'accueil"
+  },
+  "reloadHint": {
+    "message": "Cette page n'est pas comptée. Actualisez-la (F5) pour démarrer. Certaines pages du navigateur ne sont jamais comptées."
   }
 }

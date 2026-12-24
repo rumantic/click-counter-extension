@@ -74,6 +74,13 @@ function save() {
   });
 }
 
+// Отвечаем popup, что на этой странице подсчет идет
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message === 'ping') {
+    sendResponse(true);
+  }
+});
+
 // Отслеживание прокрутки колесиком мыши
 document.addEventListener('wheel', (event) => {
   // event.deltaY - величина прокрутки по вертикали в пикселях

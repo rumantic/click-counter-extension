@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Terug naar hoofdpagina"
+  },
+  "reloadHint": {
+    "message": "Deze pagina wordt niet geteld. Vernieuw de pagina (F5) om te beginnen. Sommige browserpagina’s worden nooit geteld."
   }
 }

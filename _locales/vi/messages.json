@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Quay lại trang chính"
+  },
+  "reloadHint": {
+    "message": "Trang này chưa được đếm. Hãy tải lại (F5) để bắt đầu đếm. Một số trang của trình duyệt không bao giờ được đếm."
   }
 }

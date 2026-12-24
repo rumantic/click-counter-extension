@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← 返回主页"
+  },
+  "reloadHint": {
+    "message": "当前页面未在统计。请刷新页面（F5）以开始统计。部分浏览器页面无法统计。"
   }
 }

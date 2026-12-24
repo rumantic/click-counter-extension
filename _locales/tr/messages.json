@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Ana Sayfaya Dön"
+  },
+  "reloadHint": {
+    "message": "Bu sayfa sayılmıyor. Saymaya başlamak için sayfayı yenileyin (F5). Bazı tarayıcı sayfaları hiç sayılmaz."
   }
 }

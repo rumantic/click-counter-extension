@@ -10,6 +10,25 @@ function initLocalization() {
   document.getElementById('resetBtn').textContent = chrome.i18n.getMessage('resetButton');
   document.getElementById('settingsBtn').title = chrome.i18n.getMessage('openSettings');
   document.getElementById('shareBtn').title = chrome.i18n.getMessage('shareButton');
+  document.getElementById('reload-hint').textContent = chrome.i18n.getMessage('reloadHint');
+}
+
+// Подсказка, если на активной вкладке подсчет не идет: она открыта
+// до установки (обновления) расширения или закрыта для расширений
+async function checkActiveTab() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  // Пока страница грузится, скрипт мог еще не подключиться
+  if (!tab || tab.status === 'loading') {
+    return;
+  }
+
+  let isCounting = false;
+  try {
+    isCounting = await chrome.tabs.sendMessage(tab.id, 'ping') === true;
+  } catch {
+    // На странице нет нашего скрипта
+  }
+  document.getElementById('reload-hint').hidden = isCounting;
 }
 
 // Функция для форматирования чисел с разделителями
@@ -225,7 +244,12 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
 document.addEventListener('DOMContentLoaded', () => {
   initLocalization();
   loadStats();
+  checkActiveTab();
 });
 
 // Автоматическое обновление статистики каждую секунду (для live-обновления дистанции)
-setInterval(loadStats, 1000);
+// Заодно убираем подсказку, когда страницу перезагрузили
+setInterval(() => {
+  loadStats();
+  checkActiveTab();
+}, 1000);

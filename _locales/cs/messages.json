@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Zpět na hlavní stránku"
+  },
+  "reloadHint": {
+    "message": "Na této stránce se nepočítá. Obnovte ji (F5), aby se začalo počítat. Některé stránky prohlížeče počítat nelze."
   }
 }

@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Volver a inicio"
+  },
+  "reloadHint": {
+    "message": "Esta página no se está contando. Recárgala (F5) para empezar. Algunas páginas del navegador nunca se cuentan."
   }
 }

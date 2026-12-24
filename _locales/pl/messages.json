@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Powrót do głównej"
+  },
+  "reloadHint": {
+    "message": "Ta strona nie jest liczona. Odśwież ją (F5), aby rozpocząć. Niektórych stron przeglądarki nie da się liczyć."
   }
 }

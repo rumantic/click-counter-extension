@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Torna alla home"
+  },
+  "reloadHint": {
+    "message": "Questa pagina non viene conteggiata. Ricaricala (F5) per iniziare. Alcune pagine del browser non vengono mai conteggiate."
   }
 }

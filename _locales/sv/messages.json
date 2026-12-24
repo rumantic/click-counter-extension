@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Tillbaka till huvudsidan"
+  },
+  "reloadHint": {
+    "message": "Den här sidan räknas inte. Ladda om den (F5) för att börja räkna. Vissa webbläsarsidor räknas aldrig."
   }
 }

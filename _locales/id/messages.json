@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Kembali ke Utama"
+  },
+  "reloadHint": {
+    "message": "Halaman ini belum dihitung. Muat ulang (F5) untuk mulai menghitung. Beberapa halaman browser tidak pernah dihitung."
   }
 }

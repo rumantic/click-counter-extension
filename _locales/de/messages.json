@@ -120,5 +120,8 @@
   },
   "backToMainButton": {
     "message": "← Zurück zur Startseite"
+  },
+  "reloadHint": {
+    "message": "Auf dieser Seite wird noch nicht gezählt. Laden Sie sie neu (F5). Manche Browserseiten werden nie erfasst."
   }
 }

@@ -126,5 +126,8 @@
   },
   "shareError": {
     "message": "Error generating share image"
+  },
+  "reloadHint": {
+    "message": "This page is not being counted. Reload it (F5) to start counting. Some browser pages are never counted."
   }
 }
