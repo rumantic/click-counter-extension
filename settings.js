@@ -23,6 +23,7 @@ function initLocalization() {
   document.getElementById('about-title').textContent = chrome.i18n.getMessage('aboutTitle');
   document.getElementById('about-description').textContent = chrome.i18n.getMessage('aboutDescription');
   document.getElementById('version-label').textContent = chrome.i18n.getMessage('versionLabel');
+  document.getElementById('version-number').textContent = chrome.runtime.getManifest().version;
   document.getElementById('author-label').textContent = chrome.i18n.getMessage('authorLabel');
   
   document.getElementById('confirm-title').textContent = chrome.i18n.getMessage('confirmTitle');
