@@ -81,8 +81,8 @@ const MILESTONES = [
   { meters: 1000000, icon: '🌍', key: 'goalThousand' }
 ];
 
-// Полоска от последней пройденной вехи до следующей
-function showProgress(distanceInPixels) {
+// Последняя пройденная веха, следующая и доля пути между ними
+function getProgress(distanceInPixels) {
   const meters = (distanceInPixels / 96) * 0.0254;
   const index = MILESTONES.findIndex((item) => meters < item.meters);
   const next = MILESTONES[index];
@@ -102,8 +102,14 @@ function showProgress(distanceInPixels) {
       : chrome.i18n.getMessage('progressStart', [name(next), left]);
   }
 
-  document.getElementById('goal-passed').textContent = passed?.icon ?? '🖱️';
-  document.getElementById('goal-next').textContent = next?.icon ?? '🏆';
+  return { share, text, fromIcon: passed?.icon ?? '🖱️', toIcon: next?.icon ?? '🏆' };
+}
+
+// Полоска от последней пройденной вехи до следующей
+function showProgress(distanceInPixels) {
+  const { share, text, fromIcon, toIcon } = getProgress(distanceInPixels);
+  document.getElementById('goal-passed').textContent = fromIcon;
+  document.getElementById('goal-next').textContent = toIcon;
   document.getElementById('goal-fill').style.width = share * 100 + '%';
   document.getElementById('goal-text').textContent = text;
 }
@@ -244,102 +250,93 @@ document.getElementById('settingsBtn').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('settings.html') });
 });
 
+// Рисунок животного из popup.html в виде картинки для canvas
+async function loadArt(name) {
+  const symbol = document.getElementById('art-' + name);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="256" height="192">' +
+    symbol.innerHTML + '</svg>';
+  const image = new Image();
+  image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await image.decode();
+  return image;
+}
+
 // Функция для генерации изображения статистики
 async function generateShareImage() {
-  try {
-    // Получаем текущие данные из storage
-    const result = await chrome.storage.local.get([
-      'totalClicks', 
-      'leftClicks', 
-      'rightClicks', 
-      'middleClicks',
-      'totalDistance',
-      'totalScroll'
-    ]);
+  // Получаем текущие данные из storage
+  const result = await chrome.storage.local.get([
+    'totalClicks',
+    'leftClicks',
+    'rightClicks',
+    'middleClicks',
+    'totalDistance',
+    'totalScroll'
+  ]);
+  const animals = await Promise.all(LEVELS.map((level) => loadArt(level.name.toLowerCase())));
 
-    // Создаем canvas для рисования
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    
-    // Размеры изображения
-    const width = 800;
-    const height = 600;
-    canvas.width = width;
-    canvas.height = height;
-    
-    // Создаем градиентный фон
-    const gradient = ctx.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, '#667eea');
-    gradient.addColorStop(1, '#764ba2');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-    
-    // Добавляем белый прямоугольник для контента
-    ctx.fillStyle = 'white';
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 10;
-    ctx.fillRect(40, 80, width - 80, height - 160);
-    ctx.shadowColor = 'transparent';
-    
-    // Заголовок
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 48px "Segoe UI", Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('🖱️ MouseStat', width / 2, 55);
-    
-    // Подзаголовок
-    ctx.font = '24px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(chrome.i18n.getMessage('shareTitle'), width / 2, 130);
-    
-    // Статистика
-    ctx.fillStyle = '#333';
-    ctx.font = 'bold 20px "Segoe UI", Arial, sans-serif';
-    ctx.textAlign = 'left';
-    
-    const stats = [
-      { label: chrome.i18n.getMessage('totalClicks'), value: formatNumber(result.totalClicks || 0) },
-      { label: chrome.i18n.getMessage('leftButton'), value: formatNumber(result.leftClicks || 0) },
-      { label: chrome.i18n.getMessage('rightButton'), value: formatNumber(result.rightClicks || 0) },
-      { label: chrome.i18n.getMessage('middleButton'), value: formatNumber(result.middleClicks || 0) },
-      { label: chrome.i18n.getMessage('cursorDistance'), value: formatDistance(result.totalDistance || 0) },
-      { label: chrome.i18n.getMessage('scrollDistance'), value: formatDistance(result.totalScroll || 0) }
-    ];
-    
-    let y = 200;
-    stats.forEach((stat, index) => {
-      // Метка
-      ctx.fillStyle = '#666';
-      ctx.font = '18px "Segoe UI", Arial, sans-serif';
-      ctx.fillText(stat.label, 80, y);
-      
-      // Значение
-      ctx.fillStyle = index >= 4 ? '#764ba2' : '#667eea';
-      ctx.font = 'bold 24px "Segoe UI", Arial, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(stat.value, width - 80, y);
-      ctx.textAlign = 'left';
-      
-      y += 60;
-    });
-    
-    // Футер
-    ctx.fillStyle = 'white';
-    ctx.font = '18px "Segoe UI", Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Chrome Web Store: MouseStat', width / 2, height - 30);
-    
-    // Конвертируем canvas в blob
-    return new Promise((resolve) => {
-      canvas.toBlob((blob) => {
-        resolve(blob);
-      }, 'image/png');
-    });
-  } catch (error) {
-    console.error('Error generating share image:', error);
-    throw error;
+  const size = 1080;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const colors = { bg: '#f1eefd', card: '#fbfaff', tile: '#efebfc', text: '#1d1048', muted: '#5d5485' };
+
+  function box(x, y, width, height, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, radius);
+    ctx.fill();
   }
+
+  // Длинный перевод сжимается до maxWidth и не вылезает за края
+  function write(text, x, y, { size: fontSize = 30, bold = false, color = colors.text, align = 'left', maxWidth = 920 } = {}) {
+    ctx.font = `${bold ? 'bold ' : ''}${fontSize}px "Segoe UI", system-ui, sans-serif`;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(text, x, y, maxWidth);
+  }
+
+  box(0, 0, size, size, 0, colors.bg);
+  write('MouseStat', size / 2, 96, { size: 68, bold: true, align: 'center' });
+  write(chrome.i18n.getMessage('shareTitle'), size / 2, 146, { size: 32, color: colors.muted, align: 'center' });
+
+  // Звери дугой, как на спидометре
+  [250, 205, 180, 205, 250].forEach((y, i) => ctx.drawImage(animals[i], 82 + i * 200, y, 116, 87));
+
+  // Клики
+  box(50, 370, 980, 250, 32, colors.card);
+  write(getLabel('totalClicks'), size / 2, 414, { color: colors.muted, align: 'center' });
+  write(formatNumber(result.totalClicks || 0), size / 2, 486, { size: 72, bold: true, align: 'center' });
+  [['leftShort', 'leftClicks'], ['middleShort', 'middleClicks'], ['rightShort', 'rightClicks']].forEach(([label, key], i) => {
+    const x = 80 + i * 312;
+    box(x, 510, 296, 90, 20, colors.tile);
+    write(formatNumber(result[key] || 0), x + 148, 550, { size: 36, bold: true, align: 'center', maxWidth: 280 });
+    write(getLabel(label), x + 148, 584, { size: 24, color: colors.muted, align: 'center', maxWidth: 280 });
+  });
+
+  // Пройденный путь и цель
+  const progress = getProgress(result.totalDistance || 0);
+  box(50, 640, 980, 230, 32, colors.card);
+  write(getLabel('cursorDistance'), 90, 708, { color: colors.muted, maxWidth: 500 });
+  write(formatDistance(result.totalDistance || 0), 990, 712, { size: 56, bold: true, align: 'right', maxWidth: 380 });
+  write(progress.fromIcon, 90, 790, { size: 52 });
+  write(progress.toIcon, 990, 790, { size: 52, align: 'right' });
+  box(180, 760, 720, 22, 11, colors.tile);
+  const gradient = ctx.createLinearGradient(180, 0, 900, 0);
+  gradient.addColorStop(0, '#8059e8');
+  gradient.addColorStop(1, '#ffab6b');
+  box(180, 760, Math.max(22, 720 * progress.share), 22, 11, gradient);
+  write(progress.text, size / 2, 842, { size: 28, color: colors.muted, align: 'center' });
+
+  // Прокрутка
+  box(50, 890, 980, 100, 32, colors.card);
+  write(getLabel('scrollDistance'), 90, 951, { color: colors.muted, maxWidth: 500 });
+  write(formatDistance(result.totalScroll || 0), 990, 955, { size: 46, bold: true, align: 'right', maxWidth: 380 });
+
+  write('Chrome Web Store: MouseStat', size / 2, 1044, { size: 28, color: colors.muted, align: 'center' });
+
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }
 
 // Обработчик кнопки "Поделиться"
