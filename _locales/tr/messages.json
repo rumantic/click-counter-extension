@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Bu sayfa sayılmıyor. Saymaya başlamak için sayfayı yenileyin (F5). Bazı tarayıcı sayfaları hiç sayılmaz."
+  },
+  "cursorSpeed": {
+    "message": "🚀 İmleç hızı:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/sn"
+  },
+  "leftShort": {
+    "message": "Sol"
+  },
+  "middleShort": {
+    "message": "Orta"
+  },
+  "rightShort": {
+    "message": "Sağ"
+  },
+  "animalSnail": {
+    "message": "Salyangoz"
+  },
+  "animalMouse": {
+    "message": "Fare"
+  },
+  "moodSnail": {
+    "message": "Salyangoz gibi ilerliyorsun"
+  },
+  "moodMouse": {
+    "message": "Fare gibi ilerliyorsun"
+  },
+  "moodTextSnail": {
+    "message": "Yavaş ama emin"
+  },
+  "moodTextMouse": {
+    "message": "Kimse sana yetişemez"
+  },
+  "compareBuilding": {
+    "message": "10 katlı bina"
+  },
+  "compareField": {
+    "message": "futbol sahası"
+  },
+  "compareEiffel": {
+    "message": "Eyfel Kulesi"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maraton"
+  },
+  "animalTortoise": {
+    "message": "Kaplumbağa"
+  },
+  "animalPenguin": {
+    "message": "Penguen"
+  },
+  "animalHedgehog": {
+    "message": "Kirpi"
+  },
+  "moodTortoise": {
+    "message": "Kaplumbağa gibi ilerliyorsun"
+  },
+  "moodPenguin": {
+    "message": "Penguen gibi ilerliyorsun"
+  },
+  "moodHedgehog": {
+    "message": "Kirpi gibi ilerliyorsun"
+  },
+  "moodTextTortoise": {
+    "message": "Sakin ve ağırbaşlı"
+  },
+  "moodTextPenguin": {
+    "message": "Paytak ama neşeli"
+  },
+  "moodTextHedgehog": {
+    "message": "Hızlı ve çevik"
+  },
+  "goalBus": {
+    "message": "otobüs"
+  },
+  "goalKm": {
+    "message": "ilk kilometre"
+  },
+  "goalSpace": {
+    "message": "uzay sınırı"
+  },
+  "goalStation": {
+    "message": "UUİ yörüngesi"
+  },
+  "goalThousand": {
+    "message": "1000 kilometre"
+  },
+  "progressStart": {
+    "message": "İlk hedef — $1: $2 kaldı"
+  },
+  "progressText": {
+    "message": "Geçildi: $1. Sırada: $2, $3 kaldı"
+  },
+  "progressDone": {
+    "message": "Tüm hedefler tamam, sonuncusu: $1"
   }
 }

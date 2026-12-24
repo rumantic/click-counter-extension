@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Ta strona nie jest liczona. Odśwież ją (F5), aby rozpocząć. Niektórych stron przeglądarki nie da się liczyć."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Prędkość kursora:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Lewy"
+  },
+  "middleShort": {
+    "message": "Środkowy"
+  },
+  "rightShort": {
+    "message": "Prawy"
+  },
+  "animalSnail": {
+    "message": "Ślimak"
+  },
+  "animalMouse": {
+    "message": "Mysz"
+  },
+  "moodSnail": {
+    "message": "Poruszasz się jak ślimak"
+  },
+  "moodMouse": {
+    "message": "Poruszasz się jak mysz"
+  },
+  "moodTextSnail": {
+    "message": "Powoli, ale pewnie"
+  },
+  "moodTextMouse": {
+    "message": "Nikt cię nie dogoni"
+  },
+  "compareBuilding": {
+    "message": "10-piętrowy blok"
+  },
+  "compareField": {
+    "message": "boisko piłkarskie"
+  },
+  "compareEiffel": {
+    "message": "wieża Eiffla"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maraton"
+  },
+  "animalTortoise": {
+    "message": "Żółw"
+  },
+  "animalPenguin": {
+    "message": "Pingwin"
+  },
+  "animalHedgehog": {
+    "message": "Jeż"
+  },
+  "moodTortoise": {
+    "message": "Poruszasz się jak żółw"
+  },
+  "moodPenguin": {
+    "message": "Poruszasz się jak pingwin"
+  },
+  "moodHedgehog": {
+    "message": "Poruszasz się jak jeż"
+  },
+  "moodTextTortoise": {
+    "message": "Spokojnie i z godnością"
+  },
+  "moodTextPenguin": {
+    "message": "Kołysząc się, ale żwawo"
+  },
+  "moodTextHedgehog": {
+    "message": "Szybko i zwinnie"
+  },
+  "goalBus": {
+    "message": "autobus"
+  },
+  "goalKm": {
+    "message": "pierwszy kilometr"
+  },
+  "goalSpace": {
+    "message": "granica kosmosu"
+  },
+  "goalStation": {
+    "message": "orbita ISS"
+  },
+  "goalThousand": {
+    "message": "1000 kilometrów"
+  },
+  "progressStart": {
+    "message": "Pierwszy cel — $1: jeszcze $2"
+  },
+  "progressText": {
+    "message": "Za tobą: $1. Przed tobą: $2, jeszcze $3"
+  },
+  "progressDone": {
+    "message": "Wszystkie cele osiągnięte, ostatni: $1"
   }
 }

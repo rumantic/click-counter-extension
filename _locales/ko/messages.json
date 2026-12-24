@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "이 페이지는 집계되지 않고 있습니다. 새로고침(F5)하면 시작됩니다. 일부 브라우저 페이지는 집계할 수 없습니다."
+  },
+  "cursorSpeed": {
+    "message": "🚀 커서 속도:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/초"
+  },
+  "leftShort": {
+    "message": "왼쪽"
+  },
+  "middleShort": {
+    "message": "가운데"
+  },
+  "rightShort": {
+    "message": "오른쪽"
+  },
+  "animalSnail": {
+    "message": "달팽이"
+  },
+  "animalMouse": {
+    "message": "쥐"
+  },
+  "moodSnail": {
+    "message": "지금은 달팽이처럼 움직여요"
+  },
+  "moodMouse": {
+    "message": "지금은 쥐처럼 움직여요"
+  },
+  "moodTextSnail": {
+    "message": "느리지만 꾸준하게"
+  },
+  "moodTextMouse": {
+    "message": "아무도 못 따라와요"
+  },
+  "compareBuilding": {
+    "message": "10층 건물"
+  },
+  "compareField": {
+    "message": "축구장"
+  },
+  "compareEiffel": {
+    "message": "에펠탑"
+  },
+  "compareEverest": {
+    "message": "에베레스트"
+  },
+  "compareMarathon": {
+    "message": "마라톤"
+  },
+  "animalTortoise": {
+    "message": "거북이"
+  },
+  "animalPenguin": {
+    "message": "펭귄"
+  },
+  "animalHedgehog": {
+    "message": "고슴도치"
+  },
+  "moodTortoise": {
+    "message": "지금은 거북이처럼 움직여요"
+  },
+  "moodPenguin": {
+    "message": "지금은 펭귄처럼 움직여요"
+  },
+  "moodHedgehog": {
+    "message": "지금은 고슴도치처럼 움직여요"
+  },
+  "moodTextTortoise": {
+    "message": "차분하고 점잖게"
+  },
+  "moodTextPenguin": {
+    "message": "뒤뚱뒤뚱 씩씩하게"
+  },
+  "moodTextHedgehog": {
+    "message": "날쌔고 민첩하게"
+  },
+  "goalBus": {
+    "message": "버스"
+  },
+  "goalKm": {
+    "message": "첫 1킬로미터"
+  },
+  "goalSpace": {
+    "message": "우주의 경계"
+  },
+  "goalStation": {
+    "message": "ISS 궤도"
+  },
+  "goalThousand": {
+    "message": "1000킬로미터"
+  },
+  "progressStart": {
+    "message": "첫 목표 $1: $2 남음"
+  },
+  "progressText": {
+    "message": "통과: $1. 다음: $2, $3 남음"
+  },
+  "progressDone": {
+    "message": "모든 목표 달성, 마지막: $1"
   }
 }

@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Cette page n'est pas comptée. Actualisez-la (F5) pour démarrer. Certaines pages du navigateur ne sont jamais comptées."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Vitesse du curseur :"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Gauche"
+  },
+  "middleShort": {
+    "message": "Milieu"
+  },
+  "rightShort": {
+    "message": "Droit"
+  },
+  "animalSnail": {
+    "message": "Escargot"
+  },
+  "animalMouse": {
+    "message": "Souris"
+  },
+  "moodSnail": {
+    "message": "Tu avances comme un escargot"
+  },
+  "moodMouse": {
+    "message": "Tu avances comme une souris"
+  },
+  "moodTextSnail": {
+    "message": "Lentement mais sûrement"
+  },
+  "moodTextMouse": {
+    "message": "Personne ne te rattrape"
+  },
+  "compareBuilding": {
+    "message": "immeuble de 10 étages"
+  },
+  "compareField": {
+    "message": "terrain de football"
+  },
+  "compareEiffel": {
+    "message": "tour Eiffel"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "marathon"
+  },
+  "animalTortoise": {
+    "message": "Tortue"
+  },
+  "animalPenguin": {
+    "message": "Manchot"
+  },
+  "animalHedgehog": {
+    "message": "Hérisson"
+  },
+  "moodTortoise": {
+    "message": "Tu avances comme une tortue"
+  },
+  "moodPenguin": {
+    "message": "Tu avances comme un manchot"
+  },
+  "moodHedgehog": {
+    "message": "Tu avances comme un hérisson"
+  },
+  "moodTextTortoise": {
+    "message": "Calme et digne"
+  },
+  "moodTextPenguin": {
+    "message": "En se dandinant gaiement"
+  },
+  "moodTextHedgehog": {
+    "message": "Vif et agile"
+  },
+  "goalBus": {
+    "message": "bus"
+  },
+  "goalKm": {
+    "message": "premier kilomètre"
+  },
+  "goalSpace": {
+    "message": "limite de l’espace"
+  },
+  "goalStation": {
+    "message": "orbite de l’ISS"
+  },
+  "goalThousand": {
+    "message": "1000 kilomètres"
+  },
+  "progressStart": {
+    "message": "Premier objectif — $1 : encore $2"
+  },
+  "progressText": {
+    "message": "Atteint : $1. Ensuite : $2, encore $3"
+  },
+  "progressDone": {
+    "message": "Tous les objectifs atteints, le dernier : $1"
   }
 }

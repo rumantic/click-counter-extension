@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "الصفحة الحالية لا تُحتسب. لبدء العد، أعد تحميلها (F5). بعض صفحات المتصفح لا تُحتسب أبدًا."
+  },
+  "cursorSpeed": {
+    "message": "🚀 سرعة المؤشر:"
+  },
+  "unitCmPerSecond": {
+    "message": "سم/ث"
+  },
+  "leftShort": {
+    "message": "الأيسر"
+  },
+  "middleShort": {
+    "message": "الأوسط"
+  },
+  "rightShort": {
+    "message": "الأيمن"
+  },
+  "animalSnail": {
+    "message": "حلزون"
+  },
+  "animalMouse": {
+    "message": "فأر"
+  },
+  "moodSnail": {
+    "message": "تتحرك الآن كالحلزون"
+  },
+  "moodMouse": {
+    "message": "تتحرك الآن كالفأر"
+  },
+  "moodTextSnail": {
+    "message": "ببطء ولكن بثبات"
+  },
+  "moodTextMouse": {
+    "message": "لا أحد يلحق بك"
+  },
+  "compareBuilding": {
+    "message": "مبنى من 10 طوابق"
+  },
+  "compareField": {
+    "message": "ملعب كرة قدم"
+  },
+  "compareEiffel": {
+    "message": "برج إيفل"
+  },
+  "compareEverest": {
+    "message": "إيفرست"
+  },
+  "compareMarathon": {
+    "message": "ماراثون"
+  },
+  "animalTortoise": {
+    "message": "سلحفاة"
+  },
+  "animalPenguin": {
+    "message": "بطريق"
+  },
+  "animalHedgehog": {
+    "message": "قنفذ"
+  },
+  "moodTortoise": {
+    "message": "تتحرك الآن كالسلحفاة"
+  },
+  "moodPenguin": {
+    "message": "تتحرك الآن كالبطريق"
+  },
+  "moodHedgehog": {
+    "message": "تتحرك الآن كالقنفذ"
+  },
+  "moodTextTortoise": {
+    "message": "بهدوء ووقار"
+  },
+  "moodTextPenguin": {
+    "message": "تتمايل بمرح"
+  },
+  "moodTextHedgehog": {
+    "message": "بسرعة ورشاقة"
+  },
+  "goalBus": {
+    "message": "حافلة"
+  },
+  "goalKm": {
+    "message": "أول كيلومتر"
+  },
+  "goalSpace": {
+    "message": "حدود الفضاء"
+  },
+  "goalStation": {
+    "message": "مدار المحطة الدولية"
+  },
+  "goalThousand": {
+    "message": "1000 كيلومتر"
+  },
+  "progressStart": {
+    "message": "الهدف الأول — $1: بقي $2"
+  },
+  "progressText": {
+    "message": "تجاوزت: $1. التالي: $2، بقي $3"
+  },
+  "progressDone": {
+    "message": "اكتملت كل الأهداف، آخرها: $1"
   }
 }

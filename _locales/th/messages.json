@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "หน้านี้ยังไม่ถูกนับ โหลดหน้าใหม่ (F5) เพื่อเริ่มนับ หน้าบางหน้าของเบราว์เซอร์จะไม่ถูกนับ"
+  },
+  "cursorSpeed": {
+    "message": "🚀 ความเร็วเคอร์เซอร์:"
+  },
+  "unitCmPerSecond": {
+    "message": "ซม./วิ"
+  },
+  "leftShort": {
+    "message": "ซ้าย"
+  },
+  "middleShort": {
+    "message": "กลาง"
+  },
+  "rightShort": {
+    "message": "ขวา"
+  },
+  "animalSnail": {
+    "message": "หอยทาก"
+  },
+  "animalMouse": {
+    "message": "หนู"
+  },
+  "moodSnail": {
+    "message": "ตอนนี้คุณเคลื่อนที่เหมือนหอยทาก"
+  },
+  "moodMouse": {
+    "message": "ตอนนี้คุณเคลื่อนที่เหมือนหนู"
+  },
+  "moodTextSnail": {
+    "message": "ช้าแต่ชัวร์"
+  },
+  "moodTextMouse": {
+    "message": "ไม่มีใครตามทัน"
+  },
+  "compareBuilding": {
+    "message": "ตึก 10 ชั้น"
+  },
+  "compareField": {
+    "message": "สนามฟุตบอล"
+  },
+  "compareEiffel": {
+    "message": "หอไอเฟล"
+  },
+  "compareEverest": {
+    "message": "เอเวอเรสต์"
+  },
+  "compareMarathon": {
+    "message": "มาราธอน"
+  },
+  "animalTortoise": {
+    "message": "เต่า"
+  },
+  "animalPenguin": {
+    "message": "เพนกวิน"
+  },
+  "animalHedgehog": {
+    "message": "เม่นแคระ"
+  },
+  "moodTortoise": {
+    "message": "ตอนนี้คุณเคลื่อนที่เหมือนเต่า"
+  },
+  "moodPenguin": {
+    "message": "ตอนนี้คุณเคลื่อนที่เหมือนเพนกวิน"
+  },
+  "moodHedgehog": {
+    "message": "ตอนนี้คุณเคลื่อนที่เหมือนเม่นแคระ"
+  },
+  "moodTextTortoise": {
+    "message": "ใจเย็นและสง่างาม"
+  },
+  "moodTextPenguin": {
+    "message": "เดินเตาะแตะอย่างร่าเริง"
+  },
+  "moodTextHedgehog": {
+    "message": "ว่องไวปราดเปรียว"
+  },
+  "goalBus": {
+    "message": "รถบัส"
+  },
+  "goalKm": {
+    "message": "กิโลเมตรแรก"
+  },
+  "goalSpace": {
+    "message": "ขอบอวกาศ"
+  },
+  "goalStation": {
+    "message": "วงโคจรสถานีอวกาศ"
+  },
+  "goalThousand": {
+    "message": "1000 กิโลเมตร"
+  },
+  "progressStart": {
+    "message": "เป้าหมายแรก — $1: อีก $2"
+  },
+  "progressText": {
+    "message": "ผ่านแล้ว: $1 ต่อไป: $2 อีก $3"
+  },
+  "progressDone": {
+    "message": "ครบทุกเป้าหมาย ล่าสุด: $1"
   }
 }

@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Trang này chưa được đếm. Hãy tải lại (F5) để bắt đầu đếm. Một số trang của trình duyệt không bao giờ được đếm."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Tốc độ con trỏ:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/giây"
+  },
+  "leftShort": {
+    "message": "Trái"
+  },
+  "middleShort": {
+    "message": "Giữa"
+  },
+  "rightShort": {
+    "message": "Phải"
+  },
+  "animalSnail": {
+    "message": "Ốc sên"
+  },
+  "animalMouse": {
+    "message": "Chuột"
+  },
+  "moodSnail": {
+    "message": "Bạn đang di chuyển như ốc sên"
+  },
+  "moodMouse": {
+    "message": "Bạn đang di chuyển như chuột"
+  },
+  "moodTextSnail": {
+    "message": "Chậm mà chắc"
+  },
+  "moodTextMouse": {
+    "message": "Không ai đuổi kịp"
+  },
+  "compareBuilding": {
+    "message": "tòa nhà 10 tầng"
+  },
+  "compareField": {
+    "message": "sân bóng đá"
+  },
+  "compareEiffel": {
+    "message": "tháp Eiffel"
+  },
+  "compareEverest": {
+    "message": "đỉnh Everest"
+  },
+  "compareMarathon": {
+    "message": "cự ly marathon"
+  },
+  "animalTortoise": {
+    "message": "Rùa"
+  },
+  "animalPenguin": {
+    "message": "Chim cánh cụt"
+  },
+  "animalHedgehog": {
+    "message": "Nhím"
+  },
+  "moodTortoise": {
+    "message": "Bạn đang di chuyển như rùa"
+  },
+  "moodPenguin": {
+    "message": "Bạn đang di chuyển như chim cánh cụt"
+  },
+  "moodHedgehog": {
+    "message": "Bạn đang di chuyển như nhím"
+  },
+  "moodTextTortoise": {
+    "message": "Điềm tĩnh và đĩnh đạc"
+  },
+  "moodTextPenguin": {
+    "message": "Lạch bạch mà vui vẻ"
+  },
+  "moodTextHedgehog": {
+    "message": "Lanh lợi và khéo léo"
+  },
+  "goalBus": {
+    "message": "xe buýt"
+  },
+  "goalKm": {
+    "message": "ki-lô-mét đầu tiên"
+  },
+  "goalSpace": {
+    "message": "rìa vũ trụ"
+  },
+  "goalStation": {
+    "message": "quỹ đạo trạm ISS"
+  },
+  "goalThousand": {
+    "message": "1000 ki-lô-mét"
+  },
+  "progressStart": {
+    "message": "Mục tiêu đầu — $1: còn $2"
+  },
+  "progressText": {
+    "message": "Đã qua: $1. Tiếp theo: $2, còn $3"
+  },
+  "progressDone": {
+    "message": "Đã đạt mọi mục tiêu, cuối cùng: $1"
   }
 }

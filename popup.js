@@ -1,34 +1,180 @@
+// Подпись из локализации без значка в начале и двоеточия в конце
+function getLabel(key) {
+  return chrome.i18n.getMessage(key)
+    .replace(/^[\p{Extended_Pictographic}\uFE0F]+\s*/u, '')
+    .replace(/\s*[:：]$/, '');
+}
+
 // Инициализация локализации
 function initLocalization() {
-  document.getElementById('popup-title').textContent = chrome.i18n.getMessage('popupTitle');
-  document.getElementById('label-total-clicks').textContent = chrome.i18n.getMessage('totalClicks');
-  document.getElementById('label-left-button').textContent = chrome.i18n.getMessage('leftButton');
-  document.getElementById('label-right-button').textContent = chrome.i18n.getMessage('rightButton');
-  document.getElementById('label-middle-button').textContent = chrome.i18n.getMessage('middleButton');
-  document.getElementById('label-cursor-distance').textContent = chrome.i18n.getMessage('cursorDistance');
-  document.getElementById('label-scroll-distance').textContent = chrome.i18n.getMessage('scrollDistance');
+  document.documentElement.dir = chrome.i18n.getMessage('@@bidi_dir');
+  document.getElementById('popup-title').textContent = getLabel('popupTitle');
+
+  const labels = {
+    'label-total-clicks': 'totalClicks',
+    'label-left-button': 'leftShort',
+    'label-right-button': 'rightShort',
+    'label-middle-button': 'middleShort',
+    'label-cursor-speed': 'cursorSpeed',
+    'label-cursor-distance': 'cursorDistance',
+    'label-scroll-distance': 'scrollDistance',
+    'label-share': 'shareButton'
+  };
+  for (const [id, key] of Object.entries(labels)) {
+    document.getElementById(id).textContent = getLabel(key);
+  }
+  LEVELS.forEach((level, i) => {
+    document.querySelector(`.level-${i} b`).textContent = chrome.i18n.getMessage('animal' + level.name);
+  });
+  document.getElementById('speed-unit').textContent = chrome.i18n.getMessage('unitCmPerSecond');
+  showSpeed(0);
+
   document.getElementById('resetBtn').textContent = chrome.i18n.getMessage('resetButton');
   document.getElementById('settingsBtn').title = chrome.i18n.getMessage('openSettings');
   document.getElementById('shareBtn').title = chrome.i18n.getMessage('shareButton');
   document.getElementById('reload-hint').textContent = chrome.i18n.getMessage('reloadHint');
 }
 
-// Подсказка, если на активной вкладке подсчет не идет: она открыта
-// до установки (обновления) расширения или закрыта для расширений
-async function checkActiveTab() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  // Пока страница грузится, скрипт мог еще не подключиться
-  if (!tab || tab.status === 'loading') {
-    return;
+// Ступени спидометра. Ступень начинается, когда курсор достиг скорости
+// настоящего животного (см/с, округленно): черепаха около 8, пингвин пешком
+// около 70, ежик бегом около 180, домовая мышь бегом до 350.
+// Улитка (до 1,3) быстрее не ползет, поэтому занимает все, что ниже черепахи
+const LEVELS = [
+  { from: 0, name: 'Snail' },
+  { from: 8, name: 'Tortoise' },
+  { from: 70, name: 'Penguin' },
+  { from: 180, name: 'Hedgehog' },
+  { from: 350, name: 'Mouse' }
+];
+const MAX_SPEED = 600; // дальше стрелка не отклоняется
+
+// Показывает скорость: цифры, стрелку и зверя, которому она соответствует
+function showSpeed(cmPerSecond) {
+  const speed = Math.round(cmPerSecond);
+  const index = LEVELS.findLastIndex((level) => speed >= level.from);
+  const { from, name } = LEVELS[index];
+  const to = LEVELS[index + 1]?.from ?? MAX_SPEED;
+
+  // У каждой ступени равный сектор в 36 градусов
+  const angle = Math.min(180, 36 * (index + (speed - from) / (to - from)));
+  document.getElementById('needle').style.transform = `rotate(${angle}deg)`;
+  document.getElementById('speed').textContent = speed;
+  document.getElementById('mascot').setAttribute('href', '#art-' + name.toLowerCase());
+  document.getElementById('mood-title').textContent = chrome.i18n.getMessage('mood' + name);
+  document.getElementById('mood-text').textContent = chrome.i18n.getMessage('moodText' + name);
+  LEVELS.forEach((level, i) => {
+    document.querySelector(`.level-${i}`).classList.toggle('active', i === index);
+  });
+}
+
+// Вехи пройденного пути, по возрастанию
+const MILESTONES = [
+  { meters: 12, icon: '🚌', key: 'goalBus' },
+  { meters: 30, icon: '🏢', key: 'compareBuilding' },
+  { meters: 105, icon: '⚽', key: 'compareField' },
+  { meters: 330, icon: '🗼', key: 'compareEiffel' },
+  { meters: 1000, icon: '🚶', key: 'goalKm' },
+  { meters: 8849, icon: '⛰️', key: 'compareEverest' },
+  { meters: 42195, icon: '🏃', key: 'compareMarathon' },
+  { meters: 100000, icon: '🚀', key: 'goalSpace' },
+  { meters: 400000, icon: '🛰️', key: 'goalStation' },
+  { meters: 1000000, icon: '🌍', key: 'goalThousand' }
+];
+
+// Полоска от последней пройденной вехи до следующей
+function showProgress(distanceInPixels) {
+  const meters = (distanceInPixels / 96) * 0.0254;
+  const index = MILESTONES.findIndex((item) => meters < item.meters);
+  const next = MILESTONES[index];
+  const passed = index === -1 ? MILESTONES.at(-1) : MILESTONES[index - 1];
+  const name = (item) => chrome.i18n.getMessage(item.key);
+
+  let share = 1;
+  let text;
+  if (!next) {
+    text = chrome.i18n.getMessage('progressDone', [name(passed)]);
+  } else {
+    const start = passed?.meters ?? 0;
+    share = (meters - start) / (next.meters - start);
+    const left = formatDistance((next.meters - meters) / 0.0254 * 96);
+    text = passed
+      ? chrome.i18n.getMessage('progressText', [name(passed), name(next), left])
+      : chrome.i18n.getMessage('progressStart', [name(next), left]);
   }
 
-  let isCounting = false;
+  document.getElementById('goal-passed').textContent = passed?.icon ?? '🖱️';
+  document.getElementById('goal-next').textContent = next?.icon ?? '🏆';
+  document.getElementById('goal-fill').style.width = share * 100 + '%';
+  document.getElementById('goal-text').textContent = text;
+}
+
+// Как часто измеряем скорость курсора
+const SPEED_INTERVAL_MS = 200;
+// По скольким последним замерам усредняем, чтобы цифры не дергались
+const SPEED_SAMPLES = 3;
+
+let ownDistance = 0;    // пробег курсора над самим popup
+let ownPosition = null;
+let lastOdometer = null; // прошлое показание вкладки
+let lastSampleTime = performance.now();
+const samples = [];
+
+document.addEventListener('mousemove', (event) => {
+  if (ownPosition) {
+    ownDistance += Math.hypot(event.clientX - ownPosition.x, event.clientY - ownPosition.y);
+  }
+  ownPosition = { x: event.clientX, y: event.clientY };
+});
+document.addEventListener('mouseout', (event) => {
+  if (!event.relatedTarget) {
+    ownPosition = null;
+  }
+});
+
+// Пробег курсора на активной вкладке или null, если подсчет на ней не идет:
+// она открыта до установки (обновления) расширения или закрыта для расширений
+async function readActiveTab() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  let odometer = null;
   try {
-    isCounting = await chrome.tabs.sendMessage(tab.id, 'ping') === true;
+    const response = await chrome.tabs.sendMessage(tab.id, 'ping');
+    if (typeof response === 'number') {
+      odometer = response;
+    }
   } catch {
     // На странице нет нашего скрипта
   }
-  document.getElementById('reload-hint').hidden = isCounting;
+  // Пока страница грузится, скрипт мог еще не подключиться
+  document.getElementById('reload-hint').hidden = odometer !== null || tab?.status === 'loading';
+  return odometer;
+}
+
+// Замер скорости: движение по странице плюс движение над popup
+async function updateSpeed() {
+  const odometer = await readActiveTab();
+  const now = performance.now();
+
+  let distance = ownDistance;
+  if (odometer !== null && lastOdometer !== null) {
+    // После перезагрузки страницы пробег начинается заново
+    distance += Math.max(0, odometer - lastOdometer);
+  }
+
+  samples.push({ distance, time: now - lastSampleTime });
+  if (samples.length > SPEED_SAMPLES) {
+    samples.shift();
+  }
+  ownDistance = 0;
+  lastOdometer = odometer;
+  lastSampleTime = now;
+
+  const pixels = samples.reduce((sum, sample) => sum + sample.distance, 0);
+  const seconds = samples.reduce((sum, sample) => sum + sample.time, 0) / 1000;
+  const cmPerSecond = seconds > 0 ? (pixels / 96) * 2.54 / seconds : 0;
+  showSpeed(cmPerSecond);
+
+  // Следующий замер только после завершения этого
+  setTimeout(updateSpeed, SPEED_INTERVAL_MS);
 }
 
 // Функция для форматирования чисел с разделителями
@@ -70,6 +216,7 @@ function loadStats() {
     
     // Отображаем дистанцию курсора
     document.getElementById('distance').textContent = formatDistance(result.totalDistance || 0);
+    showProgress(result.totalDistance || 0);
     
     // Отображаем дистанцию прокрутки
     document.getElementById('scroll').textContent = formatDistance(result.totalScroll || 0);
@@ -197,17 +344,14 @@ async function generateShareImage() {
 
 // Обработчик кнопки "Поделиться"
 document.getElementById('shareBtn').addEventListener('click', async () => {
+  const shareBtn = document.getElementById('shareBtn');
+  // Пока картинка создается, повторные клики не принимаем
+  shareBtn.disabled = true;
+
   try {
-    const shareBtn = document.getElementById('shareBtn');
-    const originalText = shareBtn.title;
-    
-    // Показываем индикатор загрузки
-    shareBtn.textContent = '⏳';
-    shareBtn.disabled = true;
-    
     // Генерируем изображение
     const blob = await generateShareImage();
-    
+
     // Создаем файл для скачивания
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -217,18 +361,10 @@ document.getElementById('shareBtn').addEventListener('click', async () => {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    
-    // Возвращаем кнопку в исходное состояние
-    shareBtn.textContent = '📤';
-    shareBtn.disabled = false;
-    shareBtn.title = originalText;
   } catch (error) {
     console.error('Share error:', error);
     alert(chrome.i18n.getMessage('shareError'));
-    
-    // Возвращаем кнопку в исходное состояние
-    const shareBtn = document.getElementById('shareBtn');
-    shareBtn.textContent = '📤';
+  } finally {
     shareBtn.disabled = false;
   }
 });
@@ -244,12 +380,8 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
 document.addEventListener('DOMContentLoaded', () => {
   initLocalization();
   loadStats();
-  checkActiveTab();
+  updateSpeed();
 });
 
 // Автоматическое обновление статистики каждую секунду (для live-обновления дистанции)
-// Заодно убираем подсказку, когда страницу перезагрузили
-setInterval(() => {
-  loadStats();
-  checkActiveTab();
-}, 1000);
+setInterval(loadStats, 1000);

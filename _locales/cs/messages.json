@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Na této stránce se nepočítá. Obnovte ji (F5), aby se začalo počítat. Některé stránky prohlížeče počítat nelze."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Rychlost kurzoru:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Levé"
+  },
+  "middleShort": {
+    "message": "Prostřední"
+  },
+  "rightShort": {
+    "message": "Pravé"
+  },
+  "animalSnail": {
+    "message": "Šnek"
+  },
+  "animalMouse": {
+    "message": "Myš"
+  },
+  "moodSnail": {
+    "message": "Pohybuješ se jako šnek"
+  },
+  "moodMouse": {
+    "message": "Pohybuješ se jako myš"
+  },
+  "moodTextSnail": {
+    "message": "Pomalu, ale jistě"
+  },
+  "moodTextMouse": {
+    "message": "Nikdo tě nedohoní"
+  },
+  "compareBuilding": {
+    "message": "desetipatrový dům"
+  },
+  "compareField": {
+    "message": "fotbalové hřiště"
+  },
+  "compareEiffel": {
+    "message": "Eiffelova věž"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maraton"
+  },
+  "animalTortoise": {
+    "message": "Želva"
+  },
+  "animalPenguin": {
+    "message": "Tučňák"
+  },
+  "animalHedgehog": {
+    "message": "Ježek"
+  },
+  "moodTortoise": {
+    "message": "Pohybuješ se jako želva"
+  },
+  "moodPenguin": {
+    "message": "Pohybuješ se jako tučňák"
+  },
+  "moodHedgehog": {
+    "message": "Pohybuješ se jako ježek"
+  },
+  "moodTextTortoise": {
+    "message": "Klidně a důstojně"
+  },
+  "moodTextPenguin": {
+    "message": "Kolébavě, ale vesele"
+  },
+  "moodTextHedgehog": {
+    "message": "Rychle a mrštně"
+  },
+  "goalBus": {
+    "message": "autobus"
+  },
+  "goalKm": {
+    "message": "první kilometr"
+  },
+  "goalSpace": {
+    "message": "hranice vesmíru"
+  },
+  "goalStation": {
+    "message": "oběžná dráha ISS"
+  },
+  "goalThousand": {
+    "message": "1000 kilometrů"
+  },
+  "progressStart": {
+    "message": "První cíl — $1: ještě $2"
+  },
+  "progressText": {
+    "message": "Za tebou: $1. Před tebou: $2, ještě $3"
+  },
+  "progressDone": {
+    "message": "Všechny cíle splněny, poslední: $1"
   }
 }

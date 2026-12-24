@@ -129,5 +129,104 @@
   },
   "reloadHint": {
     "message": "This page is not being counted. Reload it (F5) to start counting. Some browser pages are never counted."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Cursor speed:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Left"
+  },
+  "middleShort": {
+    "message": "Middle"
+  },
+  "rightShort": {
+    "message": "Right"
+  },
+  "animalSnail": {
+    "message": "Snail"
+  },
+  "animalMouse": {
+    "message": "Mouse"
+  },
+  "moodSnail": {
+    "message": "You are moving like a snail"
+  },
+  "moodMouse": {
+    "message": "You are moving like a mouse"
+  },
+  "moodTextSnail": {
+    "message": "Slow but steady"
+  },
+  "moodTextMouse": {
+    "message": "No one can catch you"
+  },
+  "compareBuilding": {
+    "message": "10-storey building"
+  },
+  "compareField": {
+    "message": "football pitch"
+  },
+  "compareEiffel": {
+    "message": "Eiffel Tower"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "marathon"
+  },
+  "animalTortoise": {
+    "message": "Tortoise"
+  },
+  "animalPenguin": {
+    "message": "Penguin"
+  },
+  "animalHedgehog": {
+    "message": "Hedgehog"
+  },
+  "moodTortoise": {
+    "message": "You are moving like a tortoise"
+  },
+  "moodPenguin": {
+    "message": "You are moving like a penguin"
+  },
+  "moodHedgehog": {
+    "message": "You are moving like a hedgehog"
+  },
+  "moodTextTortoise": {
+    "message": "Calm and dignified"
+  },
+  "moodTextPenguin": {
+    "message": "Waddling along cheerfully"
+  },
+  "moodTextHedgehog": {
+    "message": "Quick and nimble"
+  },
+  "goalBus": {
+    "message": "bus"
+  },
+  "goalKm": {
+    "message": "first kilometre"
+  },
+  "goalSpace": {
+    "message": "edge of space"
+  },
+  "goalStation": {
+    "message": "ISS orbit"
+  },
+  "goalThousand": {
+    "message": "1000 kilometres"
+  },
+  "progressStart": {
+    "message": "First goal — $1: $2 to go"
+  },
+  "progressText": {
+    "message": "Passed: $1. Next: $2, $3 to go"
+  },
+  "progressDone": {
+    "message": "All goals reached, the last one: $1"
   }
 }

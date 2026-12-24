@@ -129,5 +129,104 @@
   },
   "reloadHint": {
     "message": "На этой странице подсчет не идет. Чтобы начать считать, перезагрузите страницу (F5). Служебные страницы браузера не считаются."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Скорость курсора:"
+  },
+  "unitCmPerSecond": {
+    "message": "см/с"
+  },
+  "leftShort": {
+    "message": "Левая"
+  },
+  "middleShort": {
+    "message": "Средняя"
+  },
+  "rightShort": {
+    "message": "Правая"
+  },
+  "animalSnail": {
+    "message": "Улитка"
+  },
+  "animalMouse": {
+    "message": "Мышь"
+  },
+  "moodSnail": {
+    "message": "Сейчас ты двигаешься как улитка"
+  },
+  "moodMouse": {
+    "message": "Сейчас ты двигаешься как мышь"
+  },
+  "moodTextSnail": {
+    "message": "Неспешно, но уверенно"
+  },
+  "moodTextMouse": {
+    "message": "Тебя не догнать"
+  },
+  "compareBuilding": {
+    "message": "10-этажный дом"
+  },
+  "compareField": {
+    "message": "футбольное поле"
+  },
+  "compareEiffel": {
+    "message": "Эйфелева башня"
+  },
+  "compareEverest": {
+    "message": "Эверест"
+  },
+  "compareMarathon": {
+    "message": "марафон"
+  },
+  "animalTortoise": {
+    "message": "Черепаха"
+  },
+  "animalPenguin": {
+    "message": "Пингвин"
+  },
+  "animalHedgehog": {
+    "message": "Ежик"
+  },
+  "moodTortoise": {
+    "message": "Сейчас ты двигаешься как черепаха"
+  },
+  "moodPenguin": {
+    "message": "Сейчас ты двигаешься как пингвин"
+  },
+  "moodHedgehog": {
+    "message": "Сейчас ты двигаешься как ежик"
+  },
+  "moodTextTortoise": {
+    "message": "Спокойно и с достоинством"
+  },
+  "moodTextPenguin": {
+    "message": "Вразвалочку, но бодро"
+  },
+  "moodTextHedgehog": {
+    "message": "Шустро и ловко"
+  },
+  "goalBus": {
+    "message": "автобус"
+  },
+  "goalKm": {
+    "message": "первый километр"
+  },
+  "goalSpace": {
+    "message": "граница космоса"
+  },
+  "goalStation": {
+    "message": "орбита МКС"
+  },
+  "goalThousand": {
+    "message": "1000 километров"
+  },
+  "progressStart": {
+    "message": "Первая цель — $1: еще $2"
+  },
+  "progressText": {
+    "message": "Позади: $1. Впереди: $2, еще $3"
+  },
+  "progressDone": {
+    "message": "Все цели пройдены, последняя: $1"
   }
 }

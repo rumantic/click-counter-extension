@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Auf dieser Seite wird noch nicht gezählt. Laden Sie sie neu (F5). Manche Browserseiten werden nie erfasst."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Cursorgeschwindigkeit:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Links"
+  },
+  "middleShort": {
+    "message": "Mitte"
+  },
+  "rightShort": {
+    "message": "Rechts"
+  },
+  "animalSnail": {
+    "message": "Schnecke"
+  },
+  "animalMouse": {
+    "message": "Maus"
+  },
+  "moodSnail": {
+    "message": "Du bewegst dich wie eine Schnecke"
+  },
+  "moodMouse": {
+    "message": "Du bewegst dich wie eine Maus"
+  },
+  "moodTextSnail": {
+    "message": "Langsam, aber sicher"
+  },
+  "moodTextMouse": {
+    "message": "Keiner holt dich ein"
+  },
+  "compareBuilding": {
+    "message": "10-stöckiges Haus"
+  },
+  "compareField": {
+    "message": "Fußballfeld"
+  },
+  "compareEiffel": {
+    "message": "Eiffelturm"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "Marathon"
+  },
+  "animalTortoise": {
+    "message": "Schildkröte"
+  },
+  "animalPenguin": {
+    "message": "Pinguin"
+  },
+  "animalHedgehog": {
+    "message": "Igel"
+  },
+  "moodTortoise": {
+    "message": "Du bewegst dich wie eine Schildkröte"
+  },
+  "moodPenguin": {
+    "message": "Du bewegst dich wie ein Pinguin"
+  },
+  "moodHedgehog": {
+    "message": "Du bewegst dich wie ein Igel"
+  },
+  "moodTextTortoise": {
+    "message": "Ruhig und würdevoll"
+  },
+  "moodTextPenguin": {
+    "message": "Watschelnd, aber munter"
+  },
+  "moodTextHedgehog": {
+    "message": "Schnell und wendig"
+  },
+  "goalBus": {
+    "message": "Bus"
+  },
+  "goalKm": {
+    "message": "erster Kilometer"
+  },
+  "goalSpace": {
+    "message": "Grenze zum Weltraum"
+  },
+  "goalStation": {
+    "message": "ISS-Umlaufbahn"
+  },
+  "goalThousand": {
+    "message": "1000 Kilometer"
+  },
+  "progressStart": {
+    "message": "Erstes Ziel – $1: noch $2"
+  },
+  "progressText": {
+    "message": "Geschafft: $1. Nächstes Ziel: $2, noch $3"
+  },
+  "progressDone": {
+    "message": "Alle Ziele erreicht, das letzte: $1"
   }
 }

@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Halaman ini belum dihitung. Muat ulang (F5) untuk mulai menghitung. Beberapa halaman browser tidak pernah dihitung."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Kecepatan kursor:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/dtk"
+  },
+  "leftShort": {
+    "message": "Kiri"
+  },
+  "middleShort": {
+    "message": "Tengah"
+  },
+  "rightShort": {
+    "message": "Kanan"
+  },
+  "animalSnail": {
+    "message": "Siput"
+  },
+  "animalMouse": {
+    "message": "Tikus"
+  },
+  "moodSnail": {
+    "message": "Kamu bergerak seperti siput"
+  },
+  "moodMouse": {
+    "message": "Kamu bergerak seperti tikus"
+  },
+  "moodTextSnail": {
+    "message": "Pelan tapi pasti"
+  },
+  "moodTextMouse": {
+    "message": "Tak ada yang bisa mengejar"
+  },
+  "compareBuilding": {
+    "message": "gedung 10 lantai"
+  },
+  "compareField": {
+    "message": "lapangan sepak bola"
+  },
+  "compareEiffel": {
+    "message": "Menara Eiffel"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maraton"
+  },
+  "animalTortoise": {
+    "message": "Kura-kura"
+  },
+  "animalPenguin": {
+    "message": "Penguin"
+  },
+  "animalHedgehog": {
+    "message": "Landak"
+  },
+  "moodTortoise": {
+    "message": "Kamu bergerak seperti kura-kura"
+  },
+  "moodPenguin": {
+    "message": "Kamu bergerak seperti penguin"
+  },
+  "moodHedgehog": {
+    "message": "Kamu bergerak seperti landak"
+  },
+  "moodTextTortoise": {
+    "message": "Tenang dan berwibawa"
+  },
+  "moodTextPenguin": {
+    "message": "Berlenggak-lenggok dengan riang"
+  },
+  "moodTextHedgehog": {
+    "message": "Cepat dan lincah"
+  },
+  "goalBus": {
+    "message": "bus"
+  },
+  "goalKm": {
+    "message": "kilometer pertama"
+  },
+  "goalSpace": {
+    "message": "batas luar angkasa"
+  },
+  "goalStation": {
+    "message": "orbit ISS"
+  },
+  "goalThousand": {
+    "message": "1000 kilometer"
+  },
+  "progressStart": {
+    "message": "Target pertama — $1: $2 lagi"
+  },
+  "progressText": {
+    "message": "Terlewati: $1. Berikutnya: $2, $3 lagi"
+  },
+  "progressDone": {
+    "message": "Semua target tercapai, terakhir: $1"
   }
 }

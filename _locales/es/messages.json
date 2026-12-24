@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Esta página no se está contando. Recárgala (F5) para empezar. Algunas páginas del navegador nunca se cuentan."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Velocidad del cursor:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Izquierdo"
+  },
+  "middleShort": {
+    "message": "Central"
+  },
+  "rightShort": {
+    "message": "Derecho"
+  },
+  "animalSnail": {
+    "message": "Caracol"
+  },
+  "animalMouse": {
+    "message": "Ratón"
+  },
+  "moodSnail": {
+    "message": "Te mueves como un caracol"
+  },
+  "moodMouse": {
+    "message": "Te mueves como un ratón"
+  },
+  "moodTextSnail": {
+    "message": "Sin prisa pero sin pausa"
+  },
+  "moodTextMouse": {
+    "message": "Nadie te alcanza"
+  },
+  "compareBuilding": {
+    "message": "edificio de 10 plantas"
+  },
+  "compareField": {
+    "message": "campo de fútbol"
+  },
+  "compareEiffel": {
+    "message": "torre Eiffel"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maratón"
+  },
+  "animalTortoise": {
+    "message": "Tortuga"
+  },
+  "animalPenguin": {
+    "message": "Pingüino"
+  },
+  "animalHedgehog": {
+    "message": "Erizo"
+  },
+  "moodTortoise": {
+    "message": "Te mueves como una tortuga"
+  },
+  "moodPenguin": {
+    "message": "Te mueves como un pingüino"
+  },
+  "moodHedgehog": {
+    "message": "Te mueves como un erizo"
+  },
+  "moodTextTortoise": {
+    "message": "Con calma y dignidad"
+  },
+  "moodTextPenguin": {
+    "message": "Contoneándote con alegría"
+  },
+  "moodTextHedgehog": {
+    "message": "Rápido y ágil"
+  },
+  "goalBus": {
+    "message": "autobús"
+  },
+  "goalKm": {
+    "message": "primer kilómetro"
+  },
+  "goalSpace": {
+    "message": "límite del espacio"
+  },
+  "goalStation": {
+    "message": "órbita de la EEI"
+  },
+  "goalThousand": {
+    "message": "1000 kilómetros"
+  },
+  "progressStart": {
+    "message": "Primera meta — $1: faltan $2"
+  },
+  "progressText": {
+    "message": "Superado: $1. Siguiente: $2, faltan $3"
+  },
+  "progressDone": {
+    "message": "Todas las metas cumplidas, la última: $1"
   }
 }

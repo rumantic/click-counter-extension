@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "На цій сторінці підрахунок не йде. Щоб почати, перезавантажте сторінку (F5). Службові сторінки браузера не рахуються."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Швидкість курсора:"
+  },
+  "unitCmPerSecond": {
+    "message": "см/с"
+  },
+  "leftShort": {
+    "message": "Ліва"
+  },
+  "middleShort": {
+    "message": "Середня"
+  },
+  "rightShort": {
+    "message": "Права"
+  },
+  "animalSnail": {
+    "message": "Равлик"
+  },
+  "animalMouse": {
+    "message": "Миша"
+  },
+  "moodSnail": {
+    "message": "Зараз ти рухаєшся як равлик"
+  },
+  "moodMouse": {
+    "message": "Зараз ти рухаєшся як миша"
+  },
+  "moodTextSnail": {
+    "message": "Неквапно, але впевнено"
+  },
+  "moodTextMouse": {
+    "message": "Тебе не наздогнати"
+  },
+  "compareBuilding": {
+    "message": "10-поверховий будинок"
+  },
+  "compareField": {
+    "message": "футбольне поле"
+  },
+  "compareEiffel": {
+    "message": "Ейфелева вежа"
+  },
+  "compareEverest": {
+    "message": "Еверест"
+  },
+  "compareMarathon": {
+    "message": "марафон"
+  },
+  "animalTortoise": {
+    "message": "Черепаха"
+  },
+  "animalPenguin": {
+    "message": "Пінгвін"
+  },
+  "animalHedgehog": {
+    "message": "Їжачок"
+  },
+  "moodTortoise": {
+    "message": "Зараз ти рухаєшся як черепаха"
+  },
+  "moodPenguin": {
+    "message": "Зараз ти рухаєшся як пінгвін"
+  },
+  "moodHedgehog": {
+    "message": "Зараз ти рухаєшся як їжачок"
+  },
+  "moodTextTortoise": {
+    "message": "Спокійно та з гідністю"
+  },
+  "moodTextPenguin": {
+    "message": "Перевальцем, але бадьоро"
+  },
+  "moodTextHedgehog": {
+    "message": "Жваво та спритно"
+  },
+  "goalBus": {
+    "message": "автобус"
+  },
+  "goalKm": {
+    "message": "перший кілометр"
+  },
+  "goalSpace": {
+    "message": "межа космосу"
+  },
+  "goalStation": {
+    "message": "орбіта МКС"
+  },
+  "goalThousand": {
+    "message": "1000 кілометрів"
+  },
+  "progressStart": {
+    "message": "Перша ціль — $1: ще $2"
+  },
+  "progressText": {
+    "message": "Позаду: $1. Попереду: $2, ще $3"
+  },
+  "progressDone": {
+    "message": "Усі цілі пройдено, остання: $1"
   }
 }

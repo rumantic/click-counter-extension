@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "इस पेज पर गिनती नहीं हो रही है। शुरू करने के लिए इसे रीलोड करें (F5)। ब्राउज़र के कुछ पेज कभी नहीं गिने जाते।"
+  },
+  "cursorSpeed": {
+    "message": "🚀 कर्सर की गति:"
+  },
+  "unitCmPerSecond": {
+    "message": "सेमी/से"
+  },
+  "leftShort": {
+    "message": "बायाँ"
+  },
+  "middleShort": {
+    "message": "बीच"
+  },
+  "rightShort": {
+    "message": "दायाँ"
+  },
+  "animalSnail": {
+    "message": "घोंघा"
+  },
+  "animalMouse": {
+    "message": "चूहा"
+  },
+  "moodSnail": {
+    "message": "आप घोंघे की तरह चल रहे हैं"
+  },
+  "moodMouse": {
+    "message": "आप चूहे की तरह चल रहे हैं"
+  },
+  "moodTextSnail": {
+    "message": "धीरे पर पक्के"
+  },
+  "moodTextMouse": {
+    "message": "कोई आपको पकड़ नहीं सकता"
+  },
+  "compareBuilding": {
+    "message": "10 मंज़िला इमारत"
+  },
+  "compareField": {
+    "message": "फ़ुटबॉल मैदान"
+  },
+  "compareEiffel": {
+    "message": "एफ़िल टावर"
+  },
+  "compareEverest": {
+    "message": "एवरेस्ट"
+  },
+  "compareMarathon": {
+    "message": "मैराथन"
+  },
+  "animalTortoise": {
+    "message": "कछुआ"
+  },
+  "animalPenguin": {
+    "message": "पेंगुइन"
+  },
+  "animalHedgehog": {
+    "message": "साही"
+  },
+  "moodTortoise": {
+    "message": "आप कछुए की तरह चल रहे हैं"
+  },
+  "moodPenguin": {
+    "message": "आप पेंगुइन की तरह चल रहे हैं"
+  },
+  "moodHedgehog": {
+    "message": "आप साही की तरह चल रहे हैं"
+  },
+  "moodTextTortoise": {
+    "message": "शांत और शालीन"
+  },
+  "moodTextPenguin": {
+    "message": "डगमगाते पर खुशमिज़ाज"
+  },
+  "moodTextHedgehog": {
+    "message": "तेज़ और चुस्त"
+  },
+  "goalBus": {
+    "message": "बस"
+  },
+  "goalKm": {
+    "message": "पहला किलोमीटर"
+  },
+  "goalSpace": {
+    "message": "अंतरिक्ष की सीमा"
+  },
+  "goalStation": {
+    "message": "ISS की कक्षा"
+  },
+  "goalThousand": {
+    "message": "1000 किलोमीटर"
+  },
+  "progressStart": {
+    "message": "पहला लक्ष्य — $1: $2 बाकी"
+  },
+  "progressText": {
+    "message": "पार किया: $1. अगला: $2, $3 बाकी"
+  },
+  "progressDone": {
+    "message": "सभी लक्ष्य पूरे, आखिरी: $1"
   }
 }

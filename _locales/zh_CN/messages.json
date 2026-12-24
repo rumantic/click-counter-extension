@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "当前页面未在统计。请刷新页面（F5）以开始统计。部分浏览器页面无法统计。"
+  },
+  "cursorSpeed": {
+    "message": "🚀 光标速度："
+  },
+  "unitCmPerSecond": {
+    "message": "厘米/秒"
+  },
+  "leftShort": {
+    "message": "左键"
+  },
+  "middleShort": {
+    "message": "中键"
+  },
+  "rightShort": {
+    "message": "右键"
+  },
+  "animalSnail": {
+    "message": "蜗牛"
+  },
+  "animalMouse": {
+    "message": "老鼠"
+  },
+  "moodSnail": {
+    "message": "你现在像蜗牛一样移动"
+  },
+  "moodMouse": {
+    "message": "你现在像老鼠一样移动"
+  },
+  "moodTextSnail": {
+    "message": "慢而稳"
+  },
+  "moodTextMouse": {
+    "message": "没人追得上你"
+  },
+  "compareBuilding": {
+    "message": "10层楼"
+  },
+  "compareField": {
+    "message": "足球场"
+  },
+  "compareEiffel": {
+    "message": "埃菲尔铁塔"
+  },
+  "compareEverest": {
+    "message": "珠穆朗玛峰"
+  },
+  "compareMarathon": {
+    "message": "马拉松"
+  },
+  "animalTortoise": {
+    "message": "乌龟"
+  },
+  "animalPenguin": {
+    "message": "企鹅"
+  },
+  "animalHedgehog": {
+    "message": "刺猬"
+  },
+  "moodTortoise": {
+    "message": "你现在像乌龟一样移动"
+  },
+  "moodPenguin": {
+    "message": "你现在像企鹅一样移动"
+  },
+  "moodHedgehog": {
+    "message": "你现在像刺猬一样移动"
+  },
+  "moodTextTortoise": {
+    "message": "从容稳重"
+  },
+  "moodTextPenguin": {
+    "message": "摇摇摆摆真欢快"
+  },
+  "moodTextHedgehog": {
+    "message": "灵巧敏捷"
+  },
+  "goalBus": {
+    "message": "公交车"
+  },
+  "goalKm": {
+    "message": "第一公里"
+  },
+  "goalSpace": {
+    "message": "太空边界"
+  },
+  "goalStation": {
+    "message": "空间站轨道"
+  },
+  "goalThousand": {
+    "message": "1000公里"
+  },
+  "progressStart": {
+    "message": "第一个目标是$1：还差$2"
+  },
+  "progressText": {
+    "message": "已超过：$1。下一个：$2，还差$3"
+  },
+  "progressDone": {
+    "message": "所有目标已达成，最后一个：$1"
   }
 }

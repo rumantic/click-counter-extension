@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Questa pagina non viene conteggiata. Ricaricala (F5) per iniziare. Alcune pagine del browser non vengono mai conteggiate."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Velocità del cursore:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Sinistro"
+  },
+  "middleShort": {
+    "message": "Centrale"
+  },
+  "rightShort": {
+    "message": "Destro"
+  },
+  "animalSnail": {
+    "message": "Lumaca"
+  },
+  "animalMouse": {
+    "message": "Topo"
+  },
+  "moodSnail": {
+    "message": "Ti muovi come una lumaca"
+  },
+  "moodMouse": {
+    "message": "Ti muovi come un topo"
+  },
+  "moodTextSnail": {
+    "message": "Piano ma sicuro"
+  },
+  "moodTextMouse": {
+    "message": "Nessuno ti prende"
+  },
+  "compareBuilding": {
+    "message": "palazzo di 10 piani"
+  },
+  "compareField": {
+    "message": "campo da calcio"
+  },
+  "compareEiffel": {
+    "message": "Torre Eiffel"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maratona"
+  },
+  "animalTortoise": {
+    "message": "Tartaruga"
+  },
+  "animalPenguin": {
+    "message": "Pinguino"
+  },
+  "animalHedgehog": {
+    "message": "Riccio"
+  },
+  "moodTortoise": {
+    "message": "Ti muovi come una tartaruga"
+  },
+  "moodPenguin": {
+    "message": "Ti muovi come un pinguino"
+  },
+  "moodHedgehog": {
+    "message": "Ti muovi come un riccio"
+  },
+  "moodTextTortoise": {
+    "message": "Con calma e dignità"
+  },
+  "moodTextPenguin": {
+    "message": "Dondolando allegramente"
+  },
+  "moodTextHedgehog": {
+    "message": "Svelto e agile"
+  },
+  "goalBus": {
+    "message": "autobus"
+  },
+  "goalKm": {
+    "message": "primo chilometro"
+  },
+  "goalSpace": {
+    "message": "confine dello spazio"
+  },
+  "goalStation": {
+    "message": "orbita della ISS"
+  },
+  "goalThousand": {
+    "message": "1000 chilometri"
+  },
+  "progressStart": {
+    "message": "Primo traguardo — $1: ancora $2"
+  },
+  "progressText": {
+    "message": "Superato: $1. Prossimo: $2, ancora $3"
+  },
+  "progressDone": {
+    "message": "Tutti i traguardi raggiunti, l’ultimo: $1"
   }
 }

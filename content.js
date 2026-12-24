@@ -7,6 +7,9 @@ let pending = {};
 let saveTimer = null;
 let isSaving = false;
 
+// Пробег курсора с момента загрузки страницы: по нему popup считает скорость
+let odometer = 0;
+
 // Задержка перед записью накопленных дистанций
 const SAVE_DELAY_MS = 2000;
 
@@ -74,10 +77,10 @@ function save() {
   });
 }
 
-// Отвечаем popup, что на этой странице подсчет идет
+// Отвечаем popup: подсчет на странице идет, пробег курсора такой-то
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message === 'ping') {
-    sendResponse(true);
+    sendResponse(odometer);
   }
 });
 
@@ -100,6 +103,7 @@ document.addEventListener('mousemove', (event) => {
     const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
 
     if (distance > 0) {
+      odometer += distance;
       add('totalDistance', distance);
       scheduleSave();
     }

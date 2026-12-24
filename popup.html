@@ -7,41 +7,143 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="container">
+  <!-- Рисунки, которые используются через <use> -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="art-snail" viewBox="0 0 64 48">
+      <path d="M6 42q8-8 24-7h12q2-12 6-19 9-6 11 4 1 14-7 20-5 5-14 5H12q-5 0-6-3z" fill="#f2bd8c"/>
+      <circle cx="26" cy="24" r="17" fill="#8b6be8"/>
+      <path d="M26 24q4-1 4 3t-6 4q-7-1-6-8t10-7q9 2 9 11" fill="none" stroke="#5a3fb5" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M50 14l-3-9M56 14l3-9" stroke="#f2bd8c" stroke-width="2.4"/>
+      <circle cx="47" cy="5" r="3" fill="#3d2a7a"/><circle cx="59" cy="5" r="3" fill="#3d2a7a"/>
+      <path d="M48 23q2 2 4 0M55 23q2 2 4 0M51 28q2 2 4 0" fill="none" stroke="#5a3424" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-tortoise" viewBox="0 0 64 48">
+      <path d="M14 34v9h8v-8M36 35v8h8v-9M9 32l-7 3 8 2z" fill="#8fc98a"/>
+      <circle cx="53" cy="24" r="9" fill="#9fd49a"/><rect x="42" y="26" width="12" height="9" rx="4" fill="#9fd49a"/>
+      <circle cx="56" cy="22" r="1.8" fill="#1d3a2a"/><path d="M54 28q3 2 6-1" fill="none" stroke="#1d3a2a" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M7 35C7 3 47 3 47 35z" fill="#5f9e6e"/>
+      <path d="M21 17h12l6 9-6 8H21l-6-8zM21 17l-4-5M33 17l4-5M39 26l7 1M15 26l-7 1" fill="none" stroke="#3f7552" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M6 35h42" stroke="#c9a86a" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-penguin" viewBox="0 0 64 48">
+      <ellipse cx="32" cy="25" rx="16" ry="21" fill="#3a3470"/>
+      <path d="M17 20Q7 28 9 36q8-3 11-10M47 20q10 8 8 16-8-3-11-10" fill="#3a3470"/>
+      <path d="M32 14c4-6 12-2 11 6 4 12-1 23-11 23S17 32 21 20c-1-8 7-12 11-6z" fill="#fff"/>
+      <circle cx="26" cy="18" r="2" fill="#1d1048"/><circle cx="38" cy="18" r="2" fill="#1d1048"/>
+      <path d="M28 22h8l-4 5zM23 43h8l-6 4h-6zM33 43h8l4 4h-6z" fill="#f5a142"/>
+    </symbol>
+    <symbol id="art-hedgehog" viewBox="0 0 64 48">
+      <path d="M5 40l3-8-6-3 7-4-3-8 9 1V9l8 5 3-10 7 8 6-8 3 10 8-3-1 9 6 4-2 24z" fill="#8a6248"/>
+      <path d="M36 40q-5-20 9-20 8 1 17 14-2 7-12 6z" fill="#f2cfa6"/>
+      <circle cx="42" cy="22" r="4" fill="#d9a87c"/><circle cx="49" cy="28" r="2.2" fill="#2a1c1c"/><circle cx="61" cy="34" r="2.8" fill="#2a1c1c"/>
+      <path d="M50 35q3 2 6 0" fill="none" stroke="#6b4432" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M16 42h8M44 42h8" stroke="#d9a87c" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-mouse" viewBox="0 0 64 48">
+      <path d="M17 38Q2 42 3 30t9-10" fill="none" stroke="#d99ac4" stroke-width="3" stroke-linecap="round"/>
+      <path d="M13 41q-2-25 20-25 17 0 28 18 2 6-7 7z" fill="#a595e8"/>
+      <circle cx="38" cy="15" r="9" fill="#a595e8"/><circle cx="38" cy="15" r="5" fill="#e6b8d8"/>
+      <circle cx="49" cy="28" r="2.4" fill="#2a1c5c"/><circle cx="61" cy="35" r="2.6" fill="#d96aa0"/>
+      <path d="M20 43h9M42 43h9" stroke="#d99ac4" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-device" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 6v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <svg class="logo"><use href="#art-device"/></svg>
     <h1 id="popup-title"></h1>
-    <p id="reload-hint" class="reload-hint" hidden></p>
-    <div class="stats">
-      <div class="stat-item">
+    <button id="settingsBtn" class="icon-btn" title="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3 1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <p id="reload-hint" class="reload-hint" hidden></p>
+
+  <section class="gauge">
+    <svg class="dial" viewBox="0 0 416 258" aria-hidden="true">
+      <defs>
+        <linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="85" y1="0" x2="331" y2="0">
+          <stop offset="0" stop-color="#7c55e8"/>
+          <stop offset=".55" stop-color="#a77cf0"/>
+          <stop offset=".8" stop-color="#ffab6b"/>
+          <stop offset="1" stop-color="#ff9a9a"/>
+        </linearGradient>
+      </defs>
+      <path class="hills" d="M0 204q20-40 44-22 14-30 36-4 30 6 48 34 80-22 160 0 20-30 48-32 22-28 38 0 26-18 42 24v40H0z"/>
+      <path d="M85 200a123 123 0 0 1 246 0" fill="none" stroke="url(#heat)" stroke-width="20"/>
+      <path class="ticks" d="M97 127.7l18 13M170 74.5l7 21M246 74.5l-7 21M319 127.7l-18 13"/>
+      <g id="needle" class="needle"><path d="M97 200l15-6v12z"/></g>
+      <path class="grass" d="M136 212q2-18 18-14-2 12-18 14M150 212q10-22 24-12-8 12-24 12M280 212q-2-18-18-14 2 12 18 14M266 212q-10-22-24-12 8 12 24 12"/>
+      <ellipse class="rock" cx="208" cy="214" rx="68" ry="9"/>
+    </svg>
+
+    <div class="level level-0"><svg><use href="#art-snail"/></svg><b></b><span>0–8</span></div>
+    <div class="level level-1"><svg><use href="#art-tortoise"/></svg><b></b><span>8–70</span></div>
+    <div class="level level-2"><svg><use href="#art-penguin"/></svg><b></b><span>70–180</span></div>
+    <div class="level level-3"><svg><use href="#art-hedgehog"/></svg><b></b><span>180–350</span></div>
+    <div class="level level-4"><svg><use href="#art-mouse"/></svg><b></b><span>350+</span></div>
+
+    <div class="readout">
+      <span id="label-cursor-speed"></span>
+      <div><strong id="speed">0</strong> <span id="speed-unit"></span></div>
+    </div>
+    <svg class="mascot"><use id="mascot" href="#art-snail"/></svg>
+    <div class="bubble">
+      <b id="mood-title"></b>
+      <span id="mood-text"></span>
+    </div>
+  </section>
+
+  <section class="card clicks">
+    <div class="total">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10l10 4-4 2-2 4zM9 3v3M3 9h3M4.5 4.500l2.200 2.200M14 4.500l-2 2.200M4.500 14l2.200-2"/></svg>
+      <div>
         <span class="label" id="label-total-clicks"></span>
-        <span class="value" id="totalClicks">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="label" id="label-left-button"></span>
-        <span class="value" id="leftClicks">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="label" id="label-right-button"></span>
-        <span class="value" id="rightClicks">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="label" id="label-middle-button"></span>
-        <span class="value" id="middleClicks">0</span>
-      </div>
-      <div class="stat-item highlight">
-        <span class="label" id="label-cursor-distance"></span>
-        <span class="value" id="distance">0</span>
-      </div>
-      <div class="stat-item highlight">
-        <span class="label" id="label-scroll-distance"></span>
-        <span class="value" id="scroll">0</span>
+        <strong id="totalClicks">0</strong>
       </div>
     </div>
-    <div class="footer">
-      <button id="settingsBtn" class="settings-btn" title="">⚙️</button>
-      <button id="shareBtn" class="share-btn" title="">📤</button>
-      <button id="resetBtn" class="reset-btn"></button>
+    <div class="tile">
+      <span class="label"><svg><use href="#art-device"/></svg><span id="label-left-button"></span></span>
+      <strong id="leftClicks">0</strong>
     </div>
-  </div>
+    <div class="tile">
+      <span class="label"><svg><use href="#art-device"/></svg><span id="label-middle-button"></span></span>
+      <strong id="middleClicks">0</strong>
+    </div>
+    <div class="tile">
+      <span class="label"><svg><use href="#art-device"/></svg><span id="label-right-button"></span></span>
+      <strong id="rightClicks">0</strong>
+    </div>
+  </section>
+
+  <section class="card journey">
+    <div class="line">
+      <span class="label" id="label-cursor-distance"></span>
+      <strong id="distance">0</strong>
+    </div>
+    <div class="progress">
+      <span id="goal-passed"></span>
+      <div class="track"><div class="fill" id="goal-fill"></div></div>
+      <span id="goal-next"></span>
+    </div>
+    <small id="goal-text"></small>
+  </section>
+
+  <section class="card line scroll-card">
+    <span class="label" id="label-scroll-distance"></span>
+    <strong id="scroll">0</strong>
+  </section>
+
+  <footer>
+    <button id="shareBtn" class="primary-btn" title="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>
+      <span id="label-share"></span>
+    </button>
+    <button id="resetBtn" class="text-btn"></button>
+  </footer>
   <script src="popup.js"></script>
 </body>
 </html>

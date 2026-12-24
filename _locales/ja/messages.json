@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "このページはカウントされていません。再読み込み（F5）すると開始します。一部のブラウザページはカウントできません。"
+  },
+  "cursorSpeed": {
+    "message": "🚀 カーソル速度:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/秒"
+  },
+  "leftShort": {
+    "message": "左"
+  },
+  "middleShort": {
+    "message": "中央"
+  },
+  "rightShort": {
+    "message": "右"
+  },
+  "animalSnail": {
+    "message": "カタツムリ"
+  },
+  "animalMouse": {
+    "message": "ネズミ"
+  },
+  "moodSnail": {
+    "message": "今はカタツムリ並みです"
+  },
+  "moodMouse": {
+    "message": "今はネズミ並みです"
+  },
+  "moodTextSnail": {
+    "message": "ゆっくり、でも着実に"
+  },
+  "moodTextMouse": {
+    "message": "誰も追いつけません"
+  },
+  "compareBuilding": {
+    "message": "10階建てのビル"
+  },
+  "compareField": {
+    "message": "サッカー場"
+  },
+  "compareEiffel": {
+    "message": "エッフェル塔"
+  },
+  "compareEverest": {
+    "message": "エベレスト"
+  },
+  "compareMarathon": {
+    "message": "マラソン"
+  },
+  "animalTortoise": {
+    "message": "カメ"
+  },
+  "animalPenguin": {
+    "message": "ペンギン"
+  },
+  "animalHedgehog": {
+    "message": "ハリネズミ"
+  },
+  "moodTortoise": {
+    "message": "今はカメ並みです"
+  },
+  "moodPenguin": {
+    "message": "今はペンギン並みです"
+  },
+  "moodHedgehog": {
+    "message": "今はハリネズミ並みです"
+  },
+  "moodTextTortoise": {
+    "message": "落ち着いて堂々と"
+  },
+  "moodTextPenguin": {
+    "message": "よちよち元気に"
+  },
+  "moodTextHedgehog": {
+    "message": "すばしっこい"
+  },
+  "goalBus": {
+    "message": "バス"
+  },
+  "goalKm": {
+    "message": "最初の1キロ"
+  },
+  "goalSpace": {
+    "message": "宇宙との境界"
+  },
+  "goalStation": {
+    "message": "ISSの軌道"
+  },
+  "goalThousand": {
+    "message": "1000キロ"
+  },
+  "progressStart": {
+    "message": "最初の目標は$1：あと$2"
+  },
+  "progressText": {
+    "message": "達成：$1。次は$2、あと$3"
+  },
+  "progressDone": {
+    "message": "すべての目標を達成。最後は$1"
   }
 }

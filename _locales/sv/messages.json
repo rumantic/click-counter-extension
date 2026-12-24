@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Den här sidan räknas inte. Ladda om den (F5) för att börja räkna. Vissa webbläsarsidor räknas aldrig."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Markörens hastighet:"
+  },
+  "unitCmPerSecond": {
+    "message": "cm/s"
+  },
+  "leftShort": {
+    "message": "Vänster"
+  },
+  "middleShort": {
+    "message": "Mitten"
+  },
+  "rightShort": {
+    "message": "Höger"
+  },
+  "animalSnail": {
+    "message": "Snigel"
+  },
+  "animalMouse": {
+    "message": "Mus"
+  },
+  "moodSnail": {
+    "message": "Du rör dig som en snigel"
+  },
+  "moodMouse": {
+    "message": "Du rör dig som en mus"
+  },
+  "moodTextSnail": {
+    "message": "Sakta men säkert"
+  },
+  "moodTextMouse": {
+    "message": "Ingen hinner ikapp dig"
+  },
+  "compareBuilding": {
+    "message": "10-våningshus"
+  },
+  "compareField": {
+    "message": "fotbollsplan"
+  },
+  "compareEiffel": {
+    "message": "Eiffeltornet"
+  },
+  "compareEverest": {
+    "message": "Everest"
+  },
+  "compareMarathon": {
+    "message": "maraton"
+  },
+  "animalTortoise": {
+    "message": "Sköldpadda"
+  },
+  "animalPenguin": {
+    "message": "Pingvin"
+  },
+  "animalHedgehog": {
+    "message": "Igelkott"
+  },
+  "moodTortoise": {
+    "message": "Du rör dig som en sköldpadda"
+  },
+  "moodPenguin": {
+    "message": "Du rör dig som en pingvin"
+  },
+  "moodHedgehog": {
+    "message": "Du rör dig som en igelkott"
+  },
+  "moodTextTortoise": {
+    "message": "Lugnt och värdigt"
+  },
+  "moodTextPenguin": {
+    "message": "Vaggande men pigg"
+  },
+  "moodTextHedgehog": {
+    "message": "Snabb och kvick"
+  },
+  "goalBus": {
+    "message": "buss"
+  },
+  "goalKm": {
+    "message": "första kilometern"
+  },
+  "goalSpace": {
+    "message": "rymdens gräns"
+  },
+  "goalStation": {
+    "message": "ISS omloppsbana"
+  },
+  "goalThousand": {
+    "message": "1000 kilometer"
+  },
+  "progressStart": {
+    "message": "Första målet — $1: $2 kvar"
+  },
+  "progressText": {
+    "message": "Klarat: $1. Nästa: $2, $3 kvar"
+  },
+  "progressDone": {
+    "message": "Alla mål nådda, det sista: $1"
   }
 }

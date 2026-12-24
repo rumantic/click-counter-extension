@@ -123,5 +123,104 @@
   },
   "reloadHint": {
     "message": "Αυτή η σελίδα δεν μετριέται. Ανανεώστε τη (F5) για να ξεκινήσει η μέτρηση. Ορισμένες σελίδες του προγράμματος περιήγησης δεν μετρώνται ποτέ."
+  },
+  "cursorSpeed": {
+    "message": "🚀 Ταχύτητα δρομέα:"
+  },
+  "unitCmPerSecond": {
+    "message": "εκ./δ"
+  },
+  "leftShort": {
+    "message": "Αριστερό"
+  },
+  "middleShort": {
+    "message": "Μεσαίο"
+  },
+  "rightShort": {
+    "message": "Δεξί"
+  },
+  "animalSnail": {
+    "message": "Σαλιγκάρι"
+  },
+  "animalMouse": {
+    "message": "Ποντίκι"
+  },
+  "moodSnail": {
+    "message": "Κινείσαι σαν σαλιγκάρι"
+  },
+  "moodMouse": {
+    "message": "Κινείσαι σαν ποντίκι"
+  },
+  "moodTextSnail": {
+    "message": "Αργά αλλά σταθερά"
+  },
+  "moodTextMouse": {
+    "message": "Δεν σε πιάνει κανείς"
+  },
+  "compareBuilding": {
+    "message": "10όροφο κτίριο"
+  },
+  "compareField": {
+    "message": "γήπεδο ποδοσφαίρου"
+  },
+  "compareEiffel": {
+    "message": "Πύργος του Άιφελ"
+  },
+  "compareEverest": {
+    "message": "Έβερεστ"
+  },
+  "compareMarathon": {
+    "message": "μαραθώνιος"
+  },
+  "animalTortoise": {
+    "message": "Χελώνα"
+  },
+  "animalPenguin": {
+    "message": "Πιγκουίνος"
+  },
+  "animalHedgehog": {
+    "message": "Σκαντζόχοιρος"
+  },
+  "moodTortoise": {
+    "message": "Κινείσαι σαν χελώνα"
+  },
+  "moodPenguin": {
+    "message": "Κινείσαι σαν πιγκουίνος"
+  },
+  "moodHedgehog": {
+    "message": "Κινείσαι σαν σκαντζόχοιρος"
+  },
+  "moodTextTortoise": {
+    "message": "Ήρεμα και με αξιοπρέπεια"
+  },
+  "moodTextPenguin": {
+    "message": "Με λίκνισμα και κέφι"
+  },
+  "moodTextHedgehog": {
+    "message": "Γρήγορα και σβέλτα"
+  },
+  "goalBus": {
+    "message": "λεωφορείο"
+  },
+  "goalKm": {
+    "message": "πρώτο χιλιόμετρο"
+  },
+  "goalSpace": {
+    "message": "όριο του διαστήματος"
+  },
+  "goalStation": {
+    "message": "τροχιά του ISS"
+  },
+  "goalThousand": {
+    "message": "1000 χιλιόμετρα"
+  },
+  "progressStart": {
+    "message": "Πρώτος στόχος — $1: άλλα $2"
+  },
+  "progressText": {
+    "message": "Πέρασες: $1. Επόμενο: $2, άλλα $3"
+  },
+  "progressDone": {
+    "message": "Όλοι οι στόχοι επιτεύχθηκαν, τελευταίος: $1"
   }
 }
