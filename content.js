@@ -1,97 +1,137 @@
-// Переменные для отслеживания позиции мыши и накопления дистанции
+// Переменные для отслеживания позиции мыши
 let lastX = null;
 let lastY = null;
-let accumulatedDistance = 0; // Накапливаем дистанцию движения курсора
-let accumulatedScroll = 0; // Накапливаем дистанцию прокрутки
 
-// Функция для сохранения накопленных данных в storage
-function saveStats() {
-  // Сохраняем дистанцию курсора
-  if (accumulatedDistance > 0) {
-    chrome.storage.local.get(['totalDistance'], (result) => {
-      const currentDistance = result.totalDistance || 0;
-      chrome.storage.local.set({
-        totalDistance: currentDistance + accumulatedDistance
-      });
-      accumulatedDistance = 0; // Обнуляем после сохранения
-    });
+// Ещё не сохранённые приращения счётчиков: { ключ в storage: значение }
+let pending = {};
+let saveTimer = null;
+let isSaving = false;
+
+// Задержка перед записью накопленных дистанций
+const SAVE_DELAY_MS = 2000;
+
+// Кнопка мыши (event.button) -> счётчик
+const BUTTON_KEYS = ['leftClicks', 'middleClicks', 'rightClicks'];
+
+// Позволяет снять все обработчики разом
+const listeners = new AbortController();
+
+// После обновления или удаления расширения старый скрипт остаётся на странице,
+// но обращаться к chrome.storage уже не может
+function isExtensionAlive() {
+  if (chrome.runtime?.id) {
+    return true;
   }
-  
-  // Сохраняем дистанцию прокрутки
-  if (accumulatedScroll > 0) {
-    chrome.storage.local.get(['totalScroll'], (result) => {
-      const currentScroll = result.totalScroll || 0;
-      chrome.storage.local.set({
-        totalScroll: currentScroll + accumulatedScroll
-      });
-      accumulatedScroll = 0; // Обнуляем после сохранения
-    });
+  listeners.abort();
+  clearTimeout(saveTimer);
+  return false;
+}
+
+// Накапливаем приращение в памяти
+function add(key, value) {
+  pending[key] = (pending[key] || 0) + value;
+}
+
+// Таймер заводится, только когда есть что сохранять
+function scheduleSave() {
+  if (saveTimer === null) {
+    saveTimer = setTimeout(save, SAVE_DELAY_MS);
   }
 }
 
-// Сохраняем статистику раз в 2 секунды (вместо каждого события)
-setInterval(saveStats, 2000);
+// Функция для сохранения накопленных данных в storage
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
 
-// Сохраняем при закрытии страницы (чтобы не потерять данные)
-window.addEventListener('beforeunload', saveStats);
+  // Пока идёт запись, новые приращения копятся и уйдут следующей порцией
+  if (isSaving || !isExtensionAlive()) {
+    return;
+  }
+
+  const batch = pending;
+  const keys = Object.keys(batch);
+  if (keys.length === 0) {
+    return;
+  }
+  pending = {};
+  isSaving = true;
+
+  chrome.storage.local.get(keys, (result) => {
+    const updated = {};
+    for (const key of keys) {
+      updated[key] = (result[key] || 0) + batch[key];
+    }
+    chrome.storage.local.set(updated, () => {
+      isSaving = false;
+      // Клики, случившиеся во время записи, сохраняем без задержки
+      if (pending.totalClicks) {
+        save();
+      } else if (Object.keys(pending).length > 0) {
+        scheduleSave();
+      }
+    });
+  });
+}
 
 // Отслеживание прокрутки колесиком мыши
 document.addEventListener('wheel', (event) => {
   // event.deltaY - величина прокрутки по вертикали в пикселях
   // event.deltaX - величина прокрутки по горизонтали в пикселях
   const scrollDistance = Math.abs(event.deltaY) + Math.abs(event.deltaX);
-  
-  // Накапливаем дистанцию прокрутки в памяти
-  accumulatedScroll += scrollDistance;
-}, { passive: true });
+
+  if (scrollDistance > 0) {
+    add('totalScroll', scrollDistance);
+    scheduleSave();
+  }
+}, { passive: true, signal: listeners.signal });
 
 // Отслеживание движения мыши для подсчета дистанции
 document.addEventListener('mousemove', (event) => {
   if (lastX !== null && lastY !== null) {
     // Вычисляем расстояние по теореме Пифагора
-    const deltaX = event.clientX - lastX;
-    const deltaY = event.clientY - lastY;
-    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-    
-    // Накапливаем дистанцию в памяти (очень быстро, без записи в storage)
-    accumulatedDistance += distance;
+    const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+
+    if (distance > 0) {
+      add('totalDistance', distance);
+      scheduleSave();
+    }
   }
-  
+
   lastX = event.clientX;
   lastY = event.clientY;
-}, { passive: true }); // passive: true для оптимизации производительности
+}, { passive: true, signal: listeners.signal });
 
-// Слушатель событий клика мыши
+// Забываем позицию, чтобы не засчитать «прыжок» курсора
+function forgetPosition() {
+  lastX = null;
+  lastY = null;
+}
+
+// Курсор ушёл из окна (relatedTarget пуст) или во фрейм, где движения не видны
+document.addEventListener('mouseout', (event) => {
+  const target = event.relatedTarget;
+  if (!target || target.tagName === 'IFRAME' || target.tagName === 'FRAME') {
+    forgetPosition();
+  }
+}, { passive: true, signal: listeners.signal });
+
+// Клики записываем сразу: клик по ссылке может тут же закрыть страницу
 document.addEventListener('mousedown', (event) => {
-  // Получаем текущую статистику
-  chrome.storage.local.get(['totalClicks', 'leftClicks', 'rightClicks', 'middleClicks'], (result) => {
-    let totalClicks = result.totalClicks || 0;
-    let leftClicks = result.leftClicks || 0;
-    let rightClicks = result.rightClicks || 0;
-    let middleClicks = result.middleClicks || 0;
+  add('totalClicks', 1);
 
-    // Увеличиваем общий счетчик
-    totalClicks++;
+  const buttonKey = BUTTON_KEYS[event.button];
+  if (buttonKey) {
+    add(buttonKey, 1);
+  }
 
-    // Определяем, какая кнопка мыши была нажата
-    switch (event.button) {
-      case 0: // Левая кнопка
-        leftClicks++;
-        break;
-      case 1: // Средняя кнопка (колесо)
-        middleClicks++;
-        break;
-      case 2: // Правая кнопка
-        rightClicks++;
-        break;
-    }
+  save();
+}, { capture: true, signal: listeners.signal });
 
-    // Сохраняем обновленную статистику
-    chrome.storage.local.set({
-      totalClicks: totalClicks,
-      leftClicks: leftClicks,
-      rightClicks: rightClicks,
-      middleClicks: middleClicks
-    });
-  });
-}, true);
+// Сохраняем, когда вкладка скрывается (переключение, переход, закрытие)
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    forgetPosition();
+    save();
+  }
+}, { signal: listeners.signal });
